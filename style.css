@@ -73,3 +73,9 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 .nuage{line-height:1.5}.nuage span{display:inline-block;margin:0 .35em;font-weight:600;color:var(--okd)}
 .ecran h1{font-size:2.4rem}.ecran .lead{font-size:1.5rem}.ecran .nuage{font-size:1.5rem}.ecran h2{font-size:1.6rem}
 @media (max-width:640px){table.aut,table.aut tbody,table.aut tr,table.aut td{display:block;width:100%}table.aut thead{display:none}table.aut tr{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:8px 0;background:var(--card)}table.aut td{border:0;padding:3px 0}table.aut td::before{content:attr(data-l) " : ";font-weight:700;color:var(--mut);font-size:.8rem}}
+
+/* Aperçu joueur (règle 39) : bandeau permanent, saisies inactives */
+body.apercu{padding-top:44px}
+#apbanner{position:fixed;top:0;left:0;right:0;z-index:30;background:#FF8A3D;color:#111;font-weight:800;text-align:center;padding:10px;border-bottom:3px solid #111}
+body.apercu .bar{top:44px}
+body.apercu main input,body.apercu main textarea,body.apercu main select,body.apercu main button{pointer-events:none;opacity:.55}
