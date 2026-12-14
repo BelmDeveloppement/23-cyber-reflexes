@@ -19,7 +19,7 @@ const slide = (g) => new Promise(r => { const w = new WS(RLY + '/ps?room=' + SID
     await slide(id + ':c'); await P.waitForSelector('text=3 / 3 points', { timeout: 8000 }).then(() => ok(true, id + ' : corrigé révélé par la diapositive, 3 / 3 points'), () => ok(false, id + ' : corrigé ou note'));
   }
   await slide('G48'); await P.waitForTimeout(1200); const sel = await P.$$('main select, main .grp'); ok(sel.length >= 12, 'G48 : les douze gestes s\'affichent (' + sel.length + ' champs)');
-  const tl = await T.textContent('.tl'); ok(tl.includes('Partie 3 · Avant : reconnaître les pièges') && tl.includes('Q33 · G33'), 'tour : liste rangée par parties du support v26');
+  const tl = await T.textContent('.tl'); ok(tl.includes('Partie 3 · Avant : reconnaître les pièges') && /Q33 · (G33 · )?Le fichier des comptes signalés/.test(tl), 'tour : liste rangée par parties du support v26');
   ok(errs.length === 0, 'aucune erreur de script' + (errs.length ? ' : ' + errs.join(' | ') : ''));
   await br.close(); console.log(bad ? bad + ' échec(s)' : 'Tous les contrôles passent'); process.exit(bad ? 1 : 0);
 })();
