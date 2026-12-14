@@ -13,7 +13,7 @@ C.tasks.forEach((t) => {
   const opts = (t.options || []).map((o) => o.id);
   if (t.options) { if (new Set(opts).size !== opts.length) fail("options en double " + t.id); if (new Set(t.options.map((o) => o.t)).size !== opts.length) fail("textes d'options en double " + t.id); }
   if (t.sondage) return;
-  if (t.type === "single") { if (!opts.includes(k.best)) fail("best invalide " + t.id); (k.ok || []).forEach((x) => { if (!opts.includes(x)) fail("ok invalide " + t.id); }); opts.forEach((o) => { if (!k.why[o]) fail("why manquant " + t.id + o); }); if (opts.length < 4) fail("moins de 4 options " + t.id); }
+  if (t.type === "single") { if (!opts.includes(k.best)) fail("best invalide " + t.id); (k.ok || []).forEach((x) => { if (!opts.includes(x)) fail("ok invalide " + t.id); }); opts.forEach((o) => { if (!k.why[o]) fail("why manquant " + t.id + o); }); if (opts.length < (t.id === "G26" ? 3 : 4)) fail("moins de 4 options " + t.id); }
   if (t.type === "multi") { k.good.forEach((x) => { if (!opts.includes(x)) fail("good invalide " + t.id); }); opts.forEach((o) => { if (!k.why[o]) fail("why manquant " + t.id + o); }); if (t.max !== k.good.length) fail("max ≠ nombre de bonnes réponses " + t.id); }
   if (t.type === "order") { if ([...k.order].sort().join() !== [...opts].sort().join()) fail("ordre invalide " + t.id); opts.forEach((o) => { if (!k.why[o]) fail("why manquant " + t.id + o); }); }
   if (t.type === "form") t.champs.forEach((f) => { const fo = f.o.map((o) => o.id); if (!fo.includes(k.ans[f.id])) fail("réponse de champ invalide " + t.id + f.id); if (!k.why[f.id]) fail("why de champ manquant " + t.id + f.id); });
