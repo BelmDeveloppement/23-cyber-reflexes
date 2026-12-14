@@ -225,7 +225,7 @@
     options: O(["Un contrat d'assurance cyber accepte n'importe quel niveau de protection, sans question ni vérification.", "Des mesures de protection réelles, comme les sauvegardes et le second facteur d'authentification.", "Un simple courriel de la direction affirmant que tout est sécurisé.", "Rien de particulier : l'assureur se fonde seulement sur le chiffre d'affaires de l'entreprise."]) });
 
   g.CR = {
-    numero: 23, titre: "Réflexes", sousTitre: "Lundi chez Granuval", adresse: "https://belmdeveloppement.github.io/cyber-reflexes/", sid: "GRAN7K3Q9X", prefixe: "ac",
+    numero: 23, titre: "Réflexes", sousTitre: "Lundi chez Granuval", adresse: "https://belmdeveloppement.github.io/23-cyber-reflexes/", sid: "GRAN7K3Q9X", prefixe: "ac",
     relais: "wss://cpro-relay.belmdeveloppement.workers.dev", relaisHttp: "https://cpro-relay.belmdeveloppement.workers.dev", ntfy: "https://ntfy.sh",
     equipes: [{ id: "A", n: "Équipe A (jeton bleu)", s: "●" }, { id: "B", n: "Équipe B (jeton vert)", s: "▲" }, { id: "C", n: "Équipe C (jeton orange)", s: "■" }, { id: "D", n: "Équipe D (jeton rouge)", s: "◆" }, { id: "E", n: "Équipe E (jeton rose)", s: "★" }],
     jauges: [{ id: "a", n: "Argent", s: "●" }, { id: "p", n: "Production", s: "▲" }, { id: "d", n: "Données", s: "■" }, { id: "c", n: "Confiance", s: "◆" }],
